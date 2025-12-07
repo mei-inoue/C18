@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>検索結果</title>
+  <style>
+    body {
+      font-family: "Hiragino Sans", "Helvetica Neue", sans-serif;
+      background: #fafafa;
+      margin: 40px;
+    }
+    h1 {
+      font-size: 24px;
+    }
+    .blog-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    a.button {
+      display: inline-block;
+      background-color: #2d2b31;
+      color: white;
+      padding: 8px 16px;
+      border-radius: 4px;
+      text-decoration: none;
+      margin-top: 10px;
+    }
+    a.button:hover {
+      background-color: #444;
+    }
+  </style>
+</head>
+<body>
+  <h1>検索結果</h1>
+  <p>キーワード: <strong><%= keyword %></strong></p>
+
+  <% if (blogs.length === 0) { %>
+    <p>該当する記事は見つかりませんでした。</p>
+  <% } else { %>
+    <% blogs.forEach(blog => { %>
+      <div class="blog-card">
+        <h3><%= blog.title %></h3>
+        <p>投稿者: <%= blog.name %></p>
+        <p>投稿日: <%= blog.date %></p>
+        <p><%= blog.detal %></p>
+      </div>
+    <% }) %>
+  <% } %>
+
+  <a href="/" class="button">メインページへ戻る</a>
+</body>
+</html>

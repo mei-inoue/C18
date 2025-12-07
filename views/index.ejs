@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>My Blog</title>
+  <style>
+    body {
+      font-family: "Hiragino Sans", "Helvetica Neue", sans-serif;
+      background: #fafafa;
+      margin: 0;
+      padding: 0;
+    }
+    header {
+      background-color: #2d2b31;
+      color: white;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 22px;
+    }
+    header form {
+      display: flex;
+      align-items: center;
+    }
+    header input[type="text"] {
+      padding: 6px 10px;
+      border: none;
+      border-radius: 4px 0 0 4px;
+      outline: none;
+    }
+    header button {
+      background-color: black;
+      color: white;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 0 4px 4px 0;
+      cursor: pointer;
+    }
+    main {
+      max-width: 700px;
+      margin: 40px auto;
+      padding: 0 20px;
+    }
+    .form-container {
+      background-color: #eee;
+      padding: 20px;
+      border-radius: 8px;
+      margin-bottom: 30px;
+    }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 8px;
+      margin-bottom: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      box-sizing: border-box;
+    }
+    button[type="submit"] {
+      background-color: #111;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button[type="submit"]:hover {
+      background-color: #333;
+    }
+    .blog-card {
+      background: white;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .blog-card h3 {
+      margin: 0 0 5px 0;
+    }
+    .blog-card p {
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Blog</h1>
+
+    <!-- 🔽 検索フォーム（POST送信のみ） -->
+    <form action="/search" method="POST"> <!-- ←ここ確認 -->
+      <input type="text" name="keyword" placeholder="キーワード検索" required> <!-- ←空検索防止 -->
+      <button type="submit">検索</button>
+    </form>
+  </header>
+
+  <main>
+    <div class="form-container">
+      <h2>新しいブログを追加</h2>
+      <form action="/" method="POST">
+        <label>名前:</label>
+        <input type="text" name="name" placeholder="名前を入力">
+
+        <label>タイトル:</label>
+        <input type="text" name="title" placeholder="タイトルを入力" required>
+
+        <label>投稿日:</label>
+        <input type="text" name="date" id="dateField" readonly>
+
+        <label>内容:</label>
+        <textarea name="detal" rows="4" placeholder="内容を入力" required></textarea>
+
+        <button type="submit">投稿</button>
+      </form>
+    </div>
+
+    <% blogs.forEach(blog => { %>
+      <div class="blog-card">
+        <h3><%= blog.title %></h3>
+        <p>投稿者: <%= blog.name %></p>
+        <p>投稿日: <%= blog.date %></p>
+        <p><%= blog.detal %></p>
+      </div>
+    <% }) %>
+  </main>
+
+  <script>
+    // ページ読み込み時に自動で日付をセット
+    const now = new Date();
+    const formatted = now.toLocaleString('ja-JP', { timeZone: 'Asia/Tokyo' });
+    document.getElementById('dateField').value = formatted;
+  </script>
+</body>
+</html>
